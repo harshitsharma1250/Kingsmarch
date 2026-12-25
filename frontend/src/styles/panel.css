@@ -1,0 +1,213 @@
+.side-panel {
+  width: 340px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-left: 1px solid var(--panel-border);
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: #fbf8f0;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empire-card {
+  border-top: 4px solid;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.card h4 {
+  margin: 4px 0 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 6px 8px;
+  margin: 0;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+}
+
+.cap {
+  text-transform: capitalize;
+}
+
+.hint {
+  color: var(--muted);
+  margin: 0;
+  font-size: 13px;
+}
+
+.hint.warn {
+  color: var(--danger);
+}
+
+.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #2d5f8a;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(45, 95, 138, 0.35);
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+form.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+form.card input,
+form.card select {
+  border: 1px solid #cdc4ad;
+  border-radius: 4px;
+  padding: 6px 8px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.side-panel button.primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.side-panel button.primary:hover {
+  background: #5d8c52;
+}
+
+.side-panel button.danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.side-panel button.danger:hover {
+  background: #f6e3de;
+}
+
+.units {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.units td {
+  padding: 3px 0;
+  border-bottom: 1px solid #ebe4d1;
+}
+
+.units .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.units .total td {
+  font-weight: 700;
+  border-bottom: none;
+}
+
+.move-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.move-block button {
+  text-align: left;
+  background: #fff;
+  border: 1px solid #cdc4ad;
+  border-radius: 4px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.move-block button:hover {
+  border-color: var(--accent);
+}
+
+.move-block button.blocked {
+  color: var(--muted);
+  background: #f1ece0;
+}
+
+.progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress {
+  height: 8px;
+  background: #e3dcc8;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+}
+
+.event-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.event-log li {
+  line-height: 1.35;
+}

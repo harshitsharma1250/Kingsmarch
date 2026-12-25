@@ -1,14 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import * as api from './api';
-import MapView from './components/MapView';
-import SidePanel from './components/SidePanel';
+import MapView from './components/map/MapView';
+import SidePanel from './components/panel/SidePanel';
+import PlacementBanner from './components/PlacementBanner';
+import Toast from './components/Toast';
 import Toolbar from './components/Toolbar';
+import { useNotice } from './hooks/useNotice';
+import { useSimulation } from './hooks/useSimulation';
 import type { Selection, UnitCounts, World } from './types';
-
-interface Notice {
-  kind: 'error' | 'ok';
-  text: string;
-}
 
 export default function App() {
   const [world, setWorld] = useState<World | null>(null);
@@ -17,10 +16,8 @@ export default function App() {
   const [placingId, setPlacingId] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
   const [speed, setSpeed] = useState(1);
-  const [notice, setNotice] = useState<Notice | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-
-  const fail = useCallback((e: unknown) => setNotice({ kind: 'error', text: (e as Error).message }), []);
+  const { notice, ok, fail, clear } = useNotice();
 
   useEffect(() => {
     api
@@ -32,35 +29,10 @@ export default function App() {
       .catch((e: Error) => setLoadError(e.message));
   }, []);
 
-  // Simulation clock. The frontend only asks the backend to advance; all state changes happen there.
-  useEffect(() => {
-    if (!running) return;
-    let stopped = false;
-    let timer = 0;
-    const loop = async () => {
-      try {
-        const res = await api.tick(1);
-        setWorld(res.world);
-      } catch (e) {
-        stopped = true;
-        setRunning(false);
-        fail(e);
-        return;
-      }
-      if (!stopped) timer = window.setTimeout(loop, 1000 / speed);
-    };
-    timer = window.setTimeout(loop, 1000 / speed);
-    return () => {
-      stopped = true;
-      window.clearTimeout(timer);
-    };
-  }, [running, speed, fail]);
-
-  useEffect(() => {
-    if (!notice) return;
-    const t = window.setTimeout(() => setNotice(null), 5000);
-    return () => window.clearTimeout(t);
-  }, [notice]);
+  useSimulation(running, speed, setWorld, (e) => {
+    setRunning(false);
+    fail(e);
+  });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -70,6 +42,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  /** Run an API call; on success store the returned world, on failure show the error. */
   async function run<T extends { world: World }>(action: () => Promise<T>): Promise<T | null> {
     try {
       const res = await action();
@@ -93,7 +66,7 @@ export default function App() {
     if (res) {
       setSelection({ kind: 'structure', id: res.structure.id });
       setPlacingId(null);
-      setNotice({ kind: 'ok', text: `${res.structure.name} built.` });
+      ok(`${res.structure.name} built.`);
     }
   };
 
@@ -103,14 +76,23 @@ export default function App() {
     );
     if (res) {
       setSelection({ kind: 'army', id: res.army.id });
-      setNotice({ kind: 'ok', text: `${res.army.name} raised.` });
+      ok(`${res.army.name} raised.`);
     }
     return res !== null;
   };
 
   const handleMove = async (armyId: string, regionId: string) => {
     const res = await run(() => api.moveArmy(armyId, empireId, regionId));
-    if (res) setNotice({ kind: 'ok', text: `${res.army.name} is on the march.` });
+    if (res) ok(`${res.army.name} is on the march.`);
+  };
+
+  const handleDisband = async (armyId: string) => {
+    if (!window.confirm('Disband this army? Its soldiers are lost.')) return;
+    const res = await run(() => api.disbandArmy(armyId, empireId));
+    if (res) {
+      setSelection(null);
+      ok(`${res.army.name} disbanded.`);
+    }
   };
 
   const handleReset = async () => {
@@ -120,7 +102,7 @@ export default function App() {
     if (res) {
       setSelection(null);
       setPlacingId(null);
-      setNotice({ kind: 'ok', text: 'World reset.' });
+      ok('World reset.');
     }
   };
 
@@ -153,17 +135,8 @@ export default function App() {
             onSelect={setSelection}
             onPlace={handlePlace}
           />
-          {placing && (
-            <div className="banner">
-              Placing <strong>{placing.name}</strong> ({placing.cost}) — click inside {empire.name} territory.
-              <button onClick={() => setPlacingId(null)}>Cancel (Esc)</button>
-            </div>
-          )}
-          {notice && (
-            <div className={`toast ${notice.kind}`} onClick={() => setNotice(null)} role="status">
-              {notice.text}
-            </div>
-          )}
+          {placing && <PlacementBanner type={placing} empire={empire} onCancel={() => setPlacingId(null)} />}
+          {notice && <Toast notice={notice} onDismiss={clear} />}
         </div>
         <SidePanel
           world={world}
@@ -173,6 +146,7 @@ export default function App() {
           onEmpire={changeEmpire}
           onCreateArmy={handleCreateArmy}
           onMove={handleMove}
+          onDisband={handleDisband}
         />
       </div>
     </div>

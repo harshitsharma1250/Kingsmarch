@@ -85,6 +85,7 @@ export interface World {
   armies: Army[];
   unit_types: Described[];
   formations: Described[];
+  events: GameEvent[];
   decor: Decor;
 }
 
@@ -92,3 +93,8 @@ export type Selection =
   | { kind: 'region'; id: string }
   | { kind: 'structure'; id: string }
   | { kind: 'army'; id: string };
+
+export interface GameEvent {
+  tick: number;
+  text: string;
+}

@@ -1,0 +1,175 @@
+.map-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: #b9ccd3;
+}
+
+.map-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.map-svg {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.map-svg.dragging {
+  cursor: grabbing;
+}
+
+.map-svg.placing {
+  cursor: crosshair;
+}
+
+.map-svg .marker {
+  cursor: pointer;
+}
+
+.region-label {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: #36342b;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+.region-sub {
+  font-size: 13px;
+  font-style: italic;
+  fill: #5a5748;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+.marker-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: #26241f;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+.army-count {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #fff;
+  text-anchor: middle;
+}
+
+.zoom-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zoom-controls button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #8a9a95;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 4px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zoom-controls button:hover {
+  background: #fff;
+}
+
+.legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(251, 248, 240, 0.92);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.legend-row {
+  display: flex;
+  gap: 12px;
+}
+
+.legend-row span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: capitalize;
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.legend i.border {
+  background: transparent;
+  border-width: 3px;
+}
+
+.banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(38, 51, 47, 0.94);
+  color: var(--bar-text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.banner button {
+  background: transparent;
+  color: var(--bar-text);
+  border: 1px solid #6c8179;
+  border-radius: 4px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.toast {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 14px;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  max-width: 70%;
+}
+
+.toast.error {
+  background: var(--danger);
+}
+
+.toast.ok {
+  background: var(--accent);
+}

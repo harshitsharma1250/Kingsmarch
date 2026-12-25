@@ -37,3 +37,6 @@ export const moveArmy = (armyId: string, empire_id: string, region_id: string) =
 export const tick = (steps = 1) => request<{ world: World }>('POST', '/sim/tick', { steps });
 
 export const resetWorld = () => request<{ world: World }>('POST', '/reset');
+
+export const disbandArmy = (armyId: string, empire_id: string) =>
+  request<{ army: Army; world: World }>('POST', `/armies/${armyId}/disband`, { empire_id });

@@ -1,3 +1,4 @@
+import { SPEEDS } from '../constants';
 import type { World } from '../types';
 
 interface Props {
@@ -13,7 +14,6 @@ interface Props {
   onReset: () => void;
 }
 
-const SPEEDS = [1, 2, 4];
 
 export default function Toolbar(p: Props) {
   const empire = p.world.empires.find((e) => e.id === p.empireId);

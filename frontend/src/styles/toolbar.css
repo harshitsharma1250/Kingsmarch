@@ -1,0 +1,85 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  height: 48px;
+  background: var(--bar);
+  color: var(--bar-text);
+  flex-shrink: 0;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 15px;
+}
+
+.tb-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tb-label {
+  color: #9fb0a8;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.treasury,
+.tick {
+  font-variant-numeric: tabular-nums;
+  color: #cfdcd5;
+  margin-left: 4px;
+}
+
+.toolbar select {
+  background: #31423d;
+  color: var(--bar-text);
+  border: 1px solid #455952;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.toolbar button {
+  background: #31423d;
+  color: var(--bar-text);
+  border: 1px solid #455952;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: #3b514a;
+}
+
+.toolbar button.active {
+  background: #6f9a5f;
+  border-color: #8fba7e;
+  color: #0f1a12;
+}
+
+.toolbar button small {
+  opacity: 0.7;
+  margin-left: 2px;
+}
+
+.toolbar button.primary {
+  background: #4f7a45;
+  border: 1px solid #6f9a5f;
+  padding: 5px 12px;
+}
+
+.toolbar button.primary.active {
+  background: #c9a24a;
+  border-color: #e0bd6a;
+  color: #231a05;
+}

@@ -21,3 +21,4 @@ class Store:
         self.armies = {a["id"]: a for a in seed["armies"]}
         self.next_structure = seed["next_structure"]
         self.next_army = seed["next_army"]
+        self.events = []

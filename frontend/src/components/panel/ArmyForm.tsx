@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Structure, StructureType, UnitCounts, World } from '../types';
+import type { Structure, StructureType, UnitCounts, World } from '../../types';
 
 interface Props {
   world: World;
@@ -15,9 +15,7 @@ export default function ArmyForm({ world, structure, type, onCreate }: Props) {
   const [counts, setCounts] = useState({ infantry: '50', cavalry: '0', ranged: '0' });
   const [formation, setFormation] = useState(world.formations[0].id);
 
-  const garrisoned = world.armies
-    .filter((a) => a.structure_id === structure.id)
-    .reduce((sum, a) => sum + a.total, 0);
+  const garrisoned = world.armies.filter((a) => a.structure_id === structure.id).reduce((sum, a) => sum + a.total, 0);
   const requested = toCount(counts.infantry) + toCount(counts.cavalry) + toCount(counts.ranged);
   const free = type.capacity - garrisoned;
 
@@ -25,11 +23,7 @@ export default function ArmyForm({ world, structure, type, onCreate }: Props) {
     e.preventDefault();
     const ok = await onCreate(
       name,
-      {
-        infantry: toCount(counts.infantry),
-        cavalry: toCount(counts.cavalry),
-        ranged: toCount(counts.ranged),
-      },
+      { infantry: toCount(counts.infantry), cavalry: toCount(counts.cavalry), ranged: toCount(counts.ranged) },
       formation,
     );
     if (ok) setName('');
